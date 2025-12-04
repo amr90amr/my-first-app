@@ -1,0 +1,73 @@
+{
+  "annotations": {
+    "list": []
+  },
+  "editable": true,
+  "gnetId": null,
+  "graphTooltip": 0,
+  "id": null,
+  "links": [],
+  "panels": [
+    {
+      "type": "graph",
+      "title": "CPU Usage per Pod",
+      "targets": [
+        {
+          "expr": "sum(rate(container_cpu_usage_seconds_total{namespace='my-project'}[1m])) by (pod)",
+          "legendFormat": "{{pod}}",
+          "refId": "A"
+        }
+      ],
+      "datasource": "Prometheus",
+      "gridPos": {"x":0,"y":0,"w":12,"h":8}
+    },
+    {
+      "type": "graph",
+      "title": "Memory Usage per Pod",
+      "targets": [
+        {
+          "expr": "sum(container_memory_usage_bytes{namespace='my-project'}) by (pod)",
+          "legendFormat": "{{pod}}",
+          "refId": "B"
+        }
+      ],
+      "datasource": "Prometheus",
+      "gridPos": {"x":12,"y":0,"w":12,"h":8}
+    },
+    {
+      "type": "graph",
+      "title": "Number of Pods per Deployment",
+      "targets": [
+        {
+          "expr": "count(kube_pod_info{namespace='my-project'}) by (deployment)",
+          "legendFormat": "{{deployment}}",
+          "refId": "C"
+        }
+      ],
+      "datasource": "Prometheus",
+      "gridPos": {"x":0,"y":8,"w":12,"h":8}
+    },
+    {
+      "type": "graph",
+      "title": "PVC Usage",
+      "targets": [
+        {
+          "expr": "kubelet_volume_stats_used_bytes{namespace='my-project'}",
+          "legendFormat": "{{persistentvolumeclaim}}",
+          "refId": "D"
+        }
+      ],
+      "datasource": "Prometheus",
+      "gridPos": {"x":12,"y":8,"w":12,"h":8}
+    }
+  ],
+  "schemaVersion": 30,
+  "style": "dark",
+  "tags": ["my-project"],
+  "templating": {"list": []},
+  "time": {"from":"now-1h","to":"now"},
+  "timezone": "browser",
+  "title": "My Project Monitoring",
+  "version": 1
+}
+
